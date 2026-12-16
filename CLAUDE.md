@@ -22,7 +22,8 @@ This repo is one small game made from the studio web template (`MiBingy/web-game
 - `tools/verify.sh` passes: syntax check, the playtest (rules and bot runs), the web build (under 10 MB) and the browser smoke test, where the bot plays a whole run by clicking the real interface with no script errors.
 - Look at the screenshots in `build/screens/` before calling a visual change done.
 - The playtest bot (`game/js/bot.js`) still plays the real mechanic. When the mechanic changes, update the bot and keep (or add) checks. Never delete a check to get green.
-- `itch/cover.png` (630x500) is up to date: run `node tools/cover.mjs` after art changes. itch.io has no cover API, so tell the person to upload it by hand.
+- `itch/cover.png` (630x500) is up to date: run `node tools/cover.mjs` after art changes. The studio PC uploads it to itch.io by itself within 15 minutes of the change reaching `main`, so never ask the person to upload it.
+- `itch/embed.json` holds the itch.io embed size (default 1280x720). Keep it matching the game's layout; the studio PC applies it to the itch.io page automatically.
 - Work on a `claude/*` branch and open a PR. It merges itself when CI passes (`automerge.yml`), and `main` auto-ships to itch.io. Never wait for the person to merge.
 
 ## Git
