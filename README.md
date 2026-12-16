@@ -6,7 +6,7 @@ It ships a tiny sample game, "Slime Smack", so everything runs from the first co
 
 ## New game
 1. `tools/new_game.sh <repo-name>` (or GitHub "Use this template"). Then add the repo secret `BUTLER_API_KEY`. The itch.io slug defaults to the repo name; set the repo variable `ITCH_GAME` if it differs.
-2. On itch.io, create the project: Kind of project HTML, Visibility Draft, with the same slug.
+2. Nothing to do on itch.io. Within 15 minutes the itch-covers job on the studio PC (TELETRAAN1) creates the page as a Draft (Kind: HTML, title and tagline from the repo description "Title: tagline") and re-runs the build so it ships there.
 3. Fill in `GAME.md`. Replace everything marked `SAMPLE` (see `CLAUDE.md`).
 4. Nothing to do on the itch.io page by hand. After the first push from `main`, the itch-covers job on the studio PC (TELETRAAN1, every 15 minutes) uploads `itch/cover.png` (630x500) as the cover, ticks "This file will be played in the browser" on the `html5` upload, and sets the embed from `itch/embed.json`: 1280x720, fullscreen button, mobile friendly, landscape. Change that file if a game needs another size. Never leave the embed on "Auto-detect size": it only works for Unity, and the page then shows "No dimensions provided or detected".
 
