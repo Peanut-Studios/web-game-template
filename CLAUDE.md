@@ -32,4 +32,5 @@ This repo is one small game made from the studio web template (`MiBingy/web-game
 - The template ships a tiny sample game, "Slime Smack". Everything marked `SAMPLE` is meant to be replaced: `data.js`, `logic.js`, `bot.js`, the play parts of `scene.js`, `index.html` and `main.js`, the checks in `tests/`, and `tools/cover.html`.
 - Keep the frame: top bar, stage panel, modal, tooltip, toasts, `style.css` base styles, `window.__pw`, `serve.mjs`, `verify.sh`, `ship.sh`, the workflows.
 - Pick sprites from `art_sources/atlas` (`tools/atlas_sheet.py` makes a contact sheet), list them in `tools/import_art.py`, and credit them.
+- Atlas sprites face all sorts of ways. Declare each character's `FACING` in `data.js` (check it by eye on the contact sheet) and draw with `drawSprite(..., want)` so every character looks at what it fights, in the scene, the UI (CSS `scaleX(-1)`) and the cover. The playtest checks every character declares it.
 - Pocket Warband (`MiBingy/pocket-warband`) is the full reference game: shop, synergies, battle scene with projectiles and bosses, modals.

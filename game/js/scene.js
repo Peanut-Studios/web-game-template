@@ -2,7 +2,7 @@
 // It only draws. The game hands it its state and events.
 // Reusable parts: loadSprites (with white hit-flash copies), particles, shake,
 // DOM floaters (crisp numbers over the canvas), a painted backdrop.
-import { RULES, THEME } from './data.js';
+import { RULES, THEME, FACING, mustFlip } from './data.js';
 import { makeRng } from './rng.js';
 
 export const W = 320;
@@ -27,6 +27,20 @@ export async function loadSprites(ids, base = 'assets/sprites/') {
     img.src = `${base}${id}.png`;
   })));
   return out;
+}
+
+// Draws a sprite, mirrored when it has to look the other way.
+// want: 'left' | 'right' | '' (as the PNG is). Use for every character so it faces its target.
+export function drawSprite(c, img, id, x, y, size, want = '') {
+  if (want && mustFlip(FACING[id], want)) {
+    c.save();
+    c.translate(x + size, y);
+    c.scale(-1, 1);
+    c.drawImage(img, 0, 0, size, size);
+    c.restore();
+  } else {
+    c.drawImage(img, x, y, size, size);
+  }
 }
 
 export const laneX = (i) => Math.round(W / 2 + (i - (RULES.lanes - 1) / 2) * 56);
@@ -108,7 +122,7 @@ export class Scene {
         const bob = Math.round(Math.sin(this.t * 10) * 1);
         c.save();
         c.beginPath(); c.rect(x - 20, 0, 40, HOLE_Y + 2); c.clip();
-        c.drawImage(s.img, x - 16, HOLE_Y - 30 + rise + bob, 32, 32);
+        drawSprite(c, s.img, 'slime', x - 16, HOLE_Y - 30 + rise + bob, 32);
         c.restore();
       }
       // hole rim in front

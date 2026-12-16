@@ -3,7 +3,8 @@
 // Exit code 0 = pass, 1 = fail. Update the bot when the mechanic changes;
 // never delete checks to make it pass.
 // SAMPLE: these checks are for "Slime Smack". Write your game's own.
-import { RULES } from '../game/js/data.js';
+import fs from 'node:fs';
+import { RULES, FACING, mustFlip } from '../game/js/data.js';
 import { Game } from '../game/js/logic.js';
 import { Bot } from '../game/js/bot.js';
 
@@ -44,7 +45,17 @@ function play(seed, bot, maxSeconds = 600) {
   return g;
 }
 
+// Every character sprite declares which way it looks, and mustFlip turns it around.
+function checkFacing() {
+  const sprites = fs.readdirSync('game/assets/sprites').map((f) => f.replace('.png', ''));
+  const props = ['heart', 'coin', 'grass', 'tree']; // SAMPLE: icons and scenery that never face anyone
+  const missing = sprites.filter((id) => !props.includes(id) && !['left', 'right', 'front'].includes(FACING[id]));
+  check(missing.length === 0, `every character sprite declares its facing${missing.length ? ` (missing: ${missing.join(', ')})` : ''}`);
+  check(mustFlip('left', 'right') && mustFlip('right', 'left') && !mustFlip('right', 'right') && !mustFlip('front', 'left'), 'mustFlip mirrors only sprites that look the wrong way');
+}
+
 checkRules();
+checkFacing();
 const g = play(12345, new Bot());
 console.log(`bot: score=${g.score} hearts=${g.hearts} time=${g.elapsed.toFixed(1)}s`);
 check(g.over, 'the game ends');
