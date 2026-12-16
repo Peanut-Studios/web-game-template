@@ -28,16 +28,20 @@ try {
   await page.evaluate(async () => { const m = await import('./js/bot.js'); window.__bot = new m.Bot(); });
   await page.click('[data-act="start"]');
   // SAMPLE: the bot watches the game state and clicks the real lane buttons.
+  // After STOP_AT smacks it stops playing, so the game always reaches game over
+  // (a fast CI machine can otherwise keep the bot alive for minutes).
+  const STOP_AT = 15;
   let shot = false;
   for (let i = 0; i < 4000; i++) {
     const s = await page.evaluate(() => ({ phase: window.__pw.state.phase, score: window.__pw.state.game.score }));
     if (s.phase !== 'play') break;
-    const act = await page.evaluate(() => window.__bot.decide(window.__pw.state.game, 0.05));
+    const act = s.score < STOP_AT ? await page.evaluate(() => window.__bot.decide(window.__pw.state.game, 0.05)) : null;
     if (act) await page.click(`[data-lane="${act.lane}"]`);
     if (!shot && s.score >= 5) { await page.screenshot({ path: `${OUT}/2-play.png` }); shot = true; }
     await page.waitForTimeout(30);
   }
-  await page.waitForTimeout(1200);
+  await page.waitForSelector('#modal.on [data-act="start"]', { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/3-over.png` });
   const score = await page.evaluate(() => window.__pw.state.game.score);
   console.log(`smoke: score ${score}`);
