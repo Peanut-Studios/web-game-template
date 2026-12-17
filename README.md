@@ -1,6 +1,6 @@
 # Web game template
 
-The studio template for small web games: a crisp HTML/CSS interface around a small pixel-art canvas, a bot that playtests every change, PRs that merge themselves when CI passes, and `main` shipping to itch.io. A game is about 0.5 MB, with no engine and no build step.
+The studio template for small web games: a crisp HTML/CSS interface around a small pixel-art canvas, a bot that playtests every change, branches that ship themselves when CI passes, and `main` shipping to itch.io. A game is about 0.5 MB, with no engine and no build step.
 
 It ships a tiny sample game, "Slime Smack", so everything runs from the first commit. The full reference game is `MiBingy/pocket-warband`.
 
@@ -30,4 +30,4 @@ Playwright: `npm ci && npx playwright install chromium` (CI does this).
 - `art_sources/atlas/`: 413 CC0 16x16 sprites to pick from (not shipped).
 
 ## Auto-merge
-PRs from `claude/*` branches merge themselves once the `build` check passes (`.github/workflows/automerge.yml`), then the main build ships to itch.io. Label a PR `hold` to stop that.
+Pushing a `claude/*` branch is enough: `build` runs on the push, and when it passes `.github/workflows/automerge.yml` merges the branch's PR, or opens one itself, or (if Actions may not open PRs) merges the branch into main directly. Then the main build ships to itch.io. A sweep every 15 minutes starts the build of recent `claude/*` branches that have neither a PR nor a build. Open the branch as a draft PR, or label its PR `hold`, to stop it shipping.
