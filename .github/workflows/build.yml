@@ -44,10 +44,10 @@ jobs:
           name: web
           path: build/web
 
-      # Ships only from main, once the repo has the BUTLER_API_KEY secret.
+      # Ships only from main, once the repo has the BUTLER_API_KEY secret. The template itself has no itch.io page.
       # ITCH_USER / ITCH_GAME repo variables override the defaults below.
       - name: Push to itch.io
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.is_template
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
           ITCH_USER: ${{ vars.ITCH_USER || 'mibingy' }}
