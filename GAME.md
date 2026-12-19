@@ -14,4 +14,4 @@ Fill this in before writing code. Keep it under one page. Mark guesses made with
 - **Out of scope:**
 - **Playtest bot:** how the bot plays, and what it checks
 
-(The sample "Slime Smack": smack the lane a slime pops out of before it escapes. 3 hearts; a wrong lane or an escape costs one. It speeds up. Score = slimes smacked.)
+(SAMPLE: delete this line. The template's sample game is "smack the lane a slime pops out of before it escapes. 3 hearts; a wrong lane or an escape costs one. It speeds up. Score = slimes smacked".)

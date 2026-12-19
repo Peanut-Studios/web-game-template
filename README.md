@@ -2,12 +2,12 @@
 
 The studio template for small web games: a crisp HTML/CSS interface around a small pixel-art canvas, a bot that playtests every change, branches that ship themselves when CI passes, and `main` shipping to itch.io. A game is about 0.5 MB, with no engine and no build step.
 
-It ships a tiny sample game, "Slime Smack", so everything runs from the first commit. The full reference game is `MiBingy/pocket-warband`.
+It ships a tiny sample game, "Slime Smack", so everything runs from the first commit. A game made from it must replace the sample before anything ships: `tools/check_sample.mjs`, the first step of `tools/verify.sh`, fails the build of any other repo while the sample's name or a `SAMPLE` marker is left. The full reference game is `MiBingy/pocket-warband`.
 
 ## New game
 1. `tools/new_game.sh <repo-name>` (or GitHub "Use this template"). Then add the repo secret `BUTLER_API_KEY`. The itch.io slug defaults to the repo name; set the repo variable `ITCH_GAME` if it differs.
-2. Nothing to do on itch.io. Within 15 minutes the itch-covers job on the studio PC (TELETRAAN1) creates the page as a Draft (Kind: HTML, title and tagline from the repo description "Title: tagline") and re-runs the build so it ships there.
-3. Fill in `GAME.md`. Replace everything marked `SAMPLE` (see `CLAUDE.md`).
+2. Nothing to do on itch.io. Within 15 minutes the itch-covers job on the studio PC (TELETRAAN1) creates the page as a Draft (Kind: HTML, title and tagline from the repo description "Title: tagline") and re-runs the build. That build fails on purpose until the sample game is replaced, so the page stays empty instead of showing the sample.
+3. Fill in `GAME.md`. Replace everything marked `SAMPLE` and rename the game everywhere, `README.md` included (see `CLAUDE.md`). `node tools/check_sample.mjs` lists what is left.
 4. Nothing to do on the itch.io page by hand. After the first push from `main`, the itch-covers job on the studio PC (TELETRAAN1, every 15 minutes) uploads `itch/cover.png` (630x500) as the cover, ticks "This file will be played in the browser" on the `html5` upload, and sets the embed from `itch/embed.json`: 1280x720, fullscreen button, mobile friendly, landscape. Change that file if a game needs another size. The store page (tagline, genre, tags, description) comes from `itch/page.json` the same way. Never leave the embed on "Auto-detect size": it only works for Unity, and the page then shows "No dimensions provided or detected".
 
 ## Commands
