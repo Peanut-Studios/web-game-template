@@ -1,0 +1,9 @@
+{
+  "about": "Games whose reception we know, scored by the same three players on 2026-12-25. Scores: median of the audience. Use them to place a new game, not as marks.",
+  "games": [
+    { "game": "Unclaimed (first public version)", "real": "Best start of all our games: 1,084 plays, 4 ratings and 10 collection adds in two days, but critical comments.", "scores": { "clear": 6.5, "fun": 6, "pull": 7, "fair": 7, "hands": 4.5 } },
+    { "game": "Extreme Bingo (second version)", "real": "Rejected in our own playtest as luck and spam clicking. Never public in this form.", "scores": { "clear": 5.5, "fun": 7, "pull": 6, "fair": 5, "hands": 6.5 } },
+    { "game": "Core Sample", "real": "Our own favourite. 401 plays, 1 rating, 5 collection adds.", "scores": { "clear": 4, "fun": 4.5, "pull": 5.5, "fair": 4, "hands": 6 } },
+    { "game": "Orbit Knight", "real": "Scrapped after our own playtest.", "scores": { "clear": 4, "fun": 4.5, "pull": 3.5, "fair": 3, "hands": 6 } }
+  ]
+}

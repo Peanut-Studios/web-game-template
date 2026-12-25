@@ -27,6 +27,7 @@ Playwright: `npm ci && npx playwright install chromium` (CI does this).
 - `game/`: the web build. `index.html`, `css/style.css` (all colors in `:root`), `js/` (`data.js` content, `logic.js` rules, `scene.js` canvas, `main.js` wiring, `bot.js` playtest bot, `rng.js` seeded RNG), `assets/` sprites and fonts.
 - `tests/`: `playtest.mjs` (Node) and `smoke.mjs` (Chromium).
 - `tools/`: verify, ship, cover, art import, dev server, new game.
+- `crew/`: the playtest crew, AI players who test any of the studio's games before it goes public (see `crew/README.md`). Only in the template.
 - `art_sources/atlas/`: 413 CC0 16x16 sprites to pick from (not shipped).
 
 ## Auto-merge
