@@ -36,7 +36,7 @@ if (file && who.some((t) => LATER[t])) {
   const { chromium } = (await import('node:module')).createRequire(import.meta.url)('playwright'); const { serve } = await import('../tools/serve.mjs'); const server = await serve(game); const browser = await chromium.launch();
   for (const s of (await import(file)).default) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }); const page = await ctx.newPage(); page.on('pageerror', (e) => console.log(`  ${s.name}: ${e}`)); await page.goto(`http://127.0.0.1:${server.address().port}/`); await page.waitForSelector('body[data-ready]', { timeout: 20000 }).catch(() => {});
-    await s.make(page); await page.waitForTimeout(500); const f = path.join(hidden, `${s.name}.json`); fs.writeFileSync(f, JSON.stringify(await ctx.storageState({ indexedDB: true }))); later[s.name] = { file: f, about: s.about }; await ctx.close(); console.log(`later save "${s.name}" (${s.about})`);
+    const made = await s.make(page); await page.waitForTimeout(500); const f = path.join(hidden, `${s.name}.json`); fs.writeFileSync(f, JSON.stringify(await ctx.storageState({ indexedDB: true }))); later[s.name] = { file: f, about: s.about }; await ctx.close(); console.log(`later save "${s.name}" (${s.about})${made ? `: ${made}` : ""}`);
   }
   await browser.close(); server.close();
 }
