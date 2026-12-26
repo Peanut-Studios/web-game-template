@@ -44,6 +44,8 @@ The standard six are newcomer, detective, breaker, long-hauler, idle-fan and com
 
 Later saves for the middle and late game come from `tests/stages.mjs` in the game, or from `crew/stages/<repo name>.mjs`. Without one, everybody starts fresh and nobody sees the end of a long game.
 
+To ask about something specific, such as a new feature, write the questions in `<run>/AFTER.md` and tell each tester to read it only when their report is written. That way the questions do not steer how they play.
+
 ## What it can't do
 - No sound, no smoothness (no graphics card, and Chromium instead of z's Firefox). z checks those.
 - It likes writing that sounds like its own. On Unclaimed it praised the descriptions that players called confusing and AI-written.
